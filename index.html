@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P图工具</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <!-- 左侧工具面板 -->
+    <aside class="tool-panel">
+      <div class="panel-header">
+        <h2>工具面板</h2>
+      </div>
+      <!-- 上传图片按钮 -->
+      <div class="tool-section">
+        <label class="btn btn-primary upload-btn" for="fileInput">
+          📁 上传图片
+        </label>
+        <input
+          type="file"
+          id="fileInput"
+          accept=".jpg,.jpeg,.png,.webp"
+          hidden
+        >
+        <p class="hint">支持 JPG、PNG、WebP 格式</p>
+      </div>
+      <!-- 蓝晒滤镜区域 -->
+      <div class="tool-section filter-section">
+        <h3 class="section-title">蓝晒风格</h3>
+        <div class="filter-grid">
+          <button class="filter-item" data-filter="none">
+            <span class="filter-preview" style="background:linear-gradient(135deg,#f5f5f5 50%,#ddd 50%);"></span>
+            <span class="filter-name">原图</span>
+          </button>
+          <button class="filter-item active" data-filter="classic">
+            <span class="filter-preview" style="background:#1a3a5c;"></span>
+            <span class="filter-name">经典蓝晒</span>
+          </button>
+          <button class="filter-item" data-filter="faded">
+            <span class="filter-preview" style="background:#2a4a6c;"></span>
+            <span class="filter-name">褪色蓝晒</span>
+          </button>
+          <button class="filter-item" data-filter="contrast">
+            <span class="filter-preview" style="background:#0d2137;"></span>
+            <span class="filter-name">高对比蓝晒</span>
+          </button>
+          <button class="filter-item" data-filter="soft">
+            <span class="filter-preview" style="background:#1e4264;"></span>
+            <span class="filter-name">柔和蓝晒</span>
+          </button>
+        </div>
+      </div>
+      <!-- 边框样式区域 -->
+      <div class="tool-section border-section">
+        <h3 class="section-title">边框样式</h3>
+        <div class="border-grid">
+          <button class="border-item active" data-border="none">
+            <span class="border-thumb border-thumb-none">无</span>
+            <span class="border-name">无边框</span>
+          </button>
+          <button class="border-item" data-border="album">
+            <span class="border-thumb"><img src="images/frames/album.png" alt="album"></span>
+            <span class="border-name">album</span>
+          </button>
+          <button class="border-item" data-border="tape">
+            <span class="border-thumb"><img src="images/frames/tape.png" alt="tape"></span>
+            <span class="border-name">tape</span>
+          </button>
+          <button class="border-item" data-border="stamp">
+            <span class="border-thumb"><img src="images/frames/stamp.png" alt="stamp"></span>
+            <span class="border-name">stamp</span>
+          </button>
+          <button class="border-item" data-border="cinema">
+            <span class="border-thumb"><img src="images/frames/cinema.png" alt="cinema"></span>
+            <span class="border-name">cinema</span>
+          </button>
+          <button class="border-item" data-border="flower">
+            <span class="border-thumb"><img src="images/frames/flower.png" alt="flower"></span>
+            <span class="border-name">flower</span>
+          </button>
+          <button class="border-item" data-border="frame">
+            <span class="border-thumb"><img src="images/frames/frame.png" alt="frame"></span>
+            <span class="border-name">frame</span>
+          </button>
+          <button class="border-item" data-border="frozen">
+            <span class="border-thumb"><img src="images/frames/frozen.png" alt="frozen"></span>
+            <span class="border-name">frozen</span>
+          </button>
+          <button class="border-item" data-border="grunge">
+            <span class="border-thumb"><img src="images/frames/grunge.png" alt="grunge"></span>
+            <span class="border-name">grunge</span>
+          </button>
+        </div>
+      </div>
+      <!-- 贴纸区域 -->
+      <div class="tool-section sticker-section">
+        <h3 class="section-title">贴纸</h3>
+        <div class="sticker-categories">
+          <button class="btn btn-cat active" data-cat="all">全部</button>
+          <button class="btn btn-cat" data-cat="branch">树枝</button>
+          <button class="btn btn-cat" data-cat="flower">花朵</button>
+          <button class="btn btn-cat" data-cat="leaf">叶子</button>
+          <button class="btn btn-cat" data-cat="maple">枫叶</button>
+          <button class="btn btn-cat" data-cat="paper">纸张</button>
+          <button class="btn btn-cat" data-cat="snow">雪花</button>
+        </div>
+        <div class="sticker-grid" id="stickerGrid">
+          <!-- 贴纸缩略图由JS动态生成 -->
+        </div>
+      </div>
+      <!-- 图片调整区域 -->
+      <div class="tool-section adjust-section">
+        <h3 class="section-title">图片调整</h3>
+        <div class="adjust-buttons">
+          <button class="btn btn-adjust" id="rotateBtn">↻ 旋转90°</button>
+          <button class="btn btn-adjust" id="cropBtn">✂ 裁剪图片</button>
+        </div>
+        <div class="crop-ratio-group" id="cropRatioGroup" style="display:none;">
+          <span class="ratio-label">裁剪比例：</span>
+          <div class="ratio-buttons">
+            <button class="btn btn-ratio active" data-ratio="free">自由</button>
+            <button class="btn btn-ratio" data-ratio="1:1">1:1</button>
+            <button class="btn btn-ratio" data-ratio="3:2">3:2</button>
+            <button class="btn btn-ratio" data-ratio="2:3">2:3</button>
+            <button class="btn btn-ratio" data-ratio="4:3">4:3</button>
+            <button class="btn btn-ratio" data-ratio="16:9">16:9</button>
+          </div>
+        </div>
+        <div class="crop-actions" id="cropActions" style="display:none;">
+          <button class="btn btn-confirm" id="confirmCropBtn">确认裁剪</button>
+          <button class="btn btn-cancel" id="cancelCropBtn">取消</button>
+        </div>
+      </div>
+      <!-- 水印设置 -->
+      <div class="tool-section watermark-section">
+        <h3 class="section-title">水印设置</h3>
+        <div class="watermark-settings">
+          <label class="settings-label">水印颜色：</label>
+          <div class="watermark-color-options">
+            <label class="color-option">
+              <input type="radio" name="watermarkColor" value="white" checked>
+              <span class="color-preview" style="background: white; border: 1px solid #ccc;"></span>
+              <span>白色</span>
+            </label>
+            <label class="color-option">
+              <input type="radio" name="watermarkColor" value="black">
+              <span class="color-preview" style="background: black;"></span>
+              <span>黑色</span>
+            </label>
+            <label class="color-option">
+              <input type="radio" name="watermarkColor" value="blue">
+              <span class="color-preview" style="background: #1a5f7a;"></span>
+              <span>蓝色</span>
+            </label>
+          </div>
+        </div>
+      </div>
+      <!-- 后续工具区域预留 -->
+      <div class="tool-section" id="extraTools"></div>
+    </aside>
+
+    <!-- 右侧画布预览区域 -->
+    <main class="canvas-area" id="canvasArea">
+      <div class="canvas-placeholder" id="placeholder">
+        <span>点击左侧「上传图片」开始编辑</span>
+      </div>
+      <!-- 多层叠加预览容器 -->
+      <div class="preview-container" id="previewContainer" style="display:none;">
+        <!-- 第1层：图片（应用CSS滤镜） -->
+        <div class="image-layer" id="imageLayer">
+          <img id="previewImage" alt="预览图片">
+        </div>
+        <!-- 第2层：贴纸层 -->
+        <div class="sticker-layer" id="stickerLayer"></div>
+        <!-- 第3层：噪点纹理叠加层 -->
+        <div class="noise-layer"></div>
+        <!-- 第4层：暗角遮罩层 -->
+        <div class="vignette-layer"></div>
+        <!-- 第4层：边框图片层（可拖动、可缩放） -->
+        <div class="frame-layer" id="frameLayer" style="display:none;">
+          <img id="frameImage" alt="边框">
+          <div class="frame-handle handle-tl" data-handle="tl"></div>
+          <div class="frame-handle handle-tr" data-handle="tr"></div>
+          <div class="frame-handle handle-bl" data-handle="bl"></div>
+          <div class="frame-handle handle-br" data-handle="br"></div>
+        </div>
+        <!-- 第5层：裁剪遮罩层（裁剪模式时显示） -->
+        <div class="crop-mask-layer" id="cropMaskLayer" style="display:none;">
+          <div class="crop-box" id="cropBox">
+            <div class="crop-handle handle-tl" data-handle="tl"></div>
+            <div class="crop-handle handle-tr" data-handle="tr"></div>
+            <div class="crop-handle handle-bl" data-handle="bl"></div>
+            <div class="crop-handle handle-br" data-handle="br"></div>
+            <div class="crop-handle handle-t" data-handle="t"></div>
+            <div class="crop-handle handle-b" data-handle="b"></div>
+            <div class="crop-handle handle-l" data-handle="l"></div>
+            <div class="crop-handle handle-r" data-handle="r"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- 浮动按钮组 -->
+  <div class="floating-buttons">
+    <button class="floating-btn merge-btn" id="mergeBtn" title="合并所有图层">合并</button>
+    <button class="floating-btn export-btn" id="exportBtn" title="导出图片">导出</button>
+  </div>
+
+  <!-- 导出成功弹窗 -->
+  <div class="export-modal-overlay" id="exportModal">
+    <div class="export-modal">
+      <h3>🎉 保存成功</h3>
+      <p>您的作品已保存到本地，欢迎加入我们的社区分享您的创作！</p>
+      <div class="export-modal-buttons">
+        <button class="modal-btn modal-btn-secondary" onclick="closeExportModal()">
+          关闭
+        </button>
+        <button class="modal-btn modal-btn-primary" onclick="openDiscord()">
+          加入 Discord
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
